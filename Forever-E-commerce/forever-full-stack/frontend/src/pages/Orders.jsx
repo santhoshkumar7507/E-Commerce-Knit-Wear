@@ -12,20 +12,15 @@ const Orders = () => {
 
   const loadOrderData = async () => {
     try {
-      // Bypass token check for testing without DB
-      // if (!token) {
-      //   return null
-      // }
+      if (!token) {
+        return null
+      }
 
       const response = await axios.post(backendUrl + '/api/order/userorders',{},{headers:{token}})
       if (response.data.success) {
         let allOrdersItem = []
         
-        // Load mock orders from localStorage
-        const mockOrders = JSON.parse(localStorage.getItem('mockOrders')) || [];
-        const combinedOrders = [...response.data.orders, ...mockOrders];
-
-        combinedOrders.map((order)=>{
+        response.data.orders.map((order)=>{
           order.items.map((item)=>{
             item['status'] = order.status
             item['payment'] = order.payment

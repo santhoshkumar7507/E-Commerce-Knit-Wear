@@ -38,7 +38,9 @@ const Verify = () => {
     }
 
     useEffect(() => {
-        verifyPayment()
+        if (token) {
+            verifyPayment()
+        }
     }, [token])
 
     return (
